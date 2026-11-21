@@ -1,0 +1,9 @@
+- type: entity
+  parent: BaseItem
+  id: SomethingCube
+  name: The Cube
+  description: "Wow! It's a cube!"
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/somethingcube.rsi
+    state: icon
