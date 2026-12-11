@@ -1,0 +1,8 @@
+- type: species
+  id: Tesling
+  name: species-name-tesling
+  roundStart: true
+  prototype: MobTesling
+  dollPrototype: AppearanceTesling
+  skinColoration: NeonHues
+  defaultSkinTone: "#ffff00"

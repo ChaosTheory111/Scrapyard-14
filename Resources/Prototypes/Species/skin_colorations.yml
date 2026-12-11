@@ -67,6 +67,11 @@
       value: [ 0.2, 0.9 ]
   squashEyeHairColors: true
 
+- type: skinColoration
+  id: NeonHues
+  strategy: !type:ClampedHsvColoration
+    value: [1, 1]
+
 - type: marking
   abstract: true
   id: VulpBaseMarking

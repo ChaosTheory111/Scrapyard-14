@@ -1,0 +1,185 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Tesling
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Hair:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.Chest:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.Snout:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Tail:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.Special:
+      limit: 0
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceTesling
+  categories: [ HideSpawnMenu ]
+  name: tesling appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganTeslingTorso
+      Head: OrganTeslingHead
+      ArmLeft: OrganTeslingArmLeft
+      ArmRight: OrganTeslingArmRight
+      HandRight: OrganTeslingHandRight
+      HandLeft: OrganTeslingHandLeft
+      LegLeft: OrganTeslingLegLeft
+      LegRight: OrganTeslingLegRight
+      FootLeft: OrganTeslingFootLeft
+      FootRight: OrganTeslingFootRight
+      Brain: OrganTeslingBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Tesling
+
+- type: entity
+  parent:
+  - AppearanceTesling
+  - BaseSpeciesMobOrganic
+  id: MobTesling
+  name: Urist McLightning
+  components:
+  - type: PointLight
+    radius: 3
+    energy: 2
+    color: "#FFFFFF"
+
+- type: entity
+  parent: OrganBaseOrganic
+  id: OrganTesling
+  abstract: true
+  suffix: tesling
+
+- type: entity
+  id: OrganTeslingMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Tesling ]
+
+- type: entity
+  parent: OrganTesling
+  id: OrganTeslingExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Tesling/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Species/Tesling/parts.rsi
+      shader: unshaded
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tesling
+
+- type: entity
+  parent: OrganTesling
+  id: OrganTeslingInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Tesling/organs.rsi
+
+- type: entity
+  parent: [ OrganBaseTorso, OrganTeslingExternal ]
+  id: OrganTeslingTorso
+
+- type: entity
+  parent: [ OrganBaseHead, OrganTeslingExternal ]
+  id: OrganTeslingHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganTeslingExternal ]
+  id: OrganTeslingArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganTeslingExternal ]
+  id: OrganTeslingArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganTeslingExternal ]
+  id: OrganTeslingHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganTeslingExternal ]
+  id: OrganTeslingHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganTeslingExternal ]
+  id: OrganTeslingLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganTeslingExternal ]
+  id: OrganTeslingLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganTeslingExternal ]
+  id: OrganTeslingFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganTeslingExternal ]
+  id: OrganTeslingFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain ]
+  id: OrganTeslingBrain
+  components:
+    - type: Sprite
+      sprite: Mobs/Species/Tesling/organs.rsi
+      layers:
+      - state: brain
+      - state: brain_electric
+        shader: unshaded
